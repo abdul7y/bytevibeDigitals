@@ -1,0 +1,35 @@
+Case Study: Transforming a Global Retailer's Digital Presence
+The Problem: A children's clothing brand faced slow mobile load times, a clunky checkout process, and plateauing organic traffic.
+
+The Solution: We rebuilt their e-commerce presence with a mobile-first, high-performance frontend and a streamlined checkout. We also implemented a comprehensive SEO strategy, including site architecture and content optimization.
+
+The Results: Organic traffic increased by 32%, cart abandonment dropped by 25%, and page speed improved by over 40%.
+
+Key Features: SEO-optimized site architecture, mobile-first redesign, streamlined checkout, and improved keyword targeting.
+
+2. Case Study: Scaling a Wholesale Mobile Parts Distributor
+The Problem: The mobile repair industry needed a reliable, high-volume distributor for quality parts with fast fulfillment and transparent grading.
+
+The Solution: We built a robust e-commerce platform with scalable inventory management, user-friendly product filtering, and a focus on SEO to attract B2B customers.
+
+The Results: Achieved eBay Power Seller status, a 30% repeat order rate, and improved organic visibility.
+
+Key Features: High-volume e-commerce platform, 24/7 customer support, accurate grading system for parts, and SEO-optimized product pages.
+
+3. Case Study: Powering Smarter Manufacturing with Automation
+The Problem: A manufacturing firm struggled with high production costs, frequent equipment downtime, and inconsistent product quality, limiting their scalability.
+
+The Solution: We partnered with SunLand Technology to design and implement a custom automation system, reducing errors and speeding up production. We also enhanced their digital presence with SEO-driven content.
+
+The Results: Production downtime was reduced by 45%, product consistency improved, and search visibility increased by 38%, driving new B2B inquiries.
+
+Key Features: Custom automation systems, real-time machine monitoring, and an SEO-optimized website structure.
+
+4. Case Study: Digitizing HR Operations with a Custom Platform
+The Problem: A growing organization was stuck with outdated HR systems, relying on manual processes for tasks like attendance, records, and payroll, leading to errors and inefficiency.
+
+The Solution: We implemented a custom-built HR solution that provided a centralized employee database, automated payroll, and a user-friendly interface. We also improved their internal knowledge base with SEO-friendly documentation.
+
+The Results: HR task processing time was reduced by over 50%, payroll errors dropped significantly, and employee satisfaction improved.
+
+Key Features: Centralized employee database, smart attendance tracking, integrated payroll automation, and SEO-friendly structure for internal resources.
