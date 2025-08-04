@@ -49,8 +49,8 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <motion.a
-                  className={`text-sm font-medium transition-colors px-3 py-2 rounded-md ${
+                <motion.div
+                  className={`text-sm font-medium transition-colors px-3 py-2 rounded-md cursor-pointer ${
                     isActive(link.href)
                       ? "text-brand-blue bg-brand-light-blue"
                       : "text-gray-600 hover:text-brand-blue"
@@ -59,7 +59,7 @@ export default function Navbar() {
                   whileTap={{ scale: 0.95 }}
                 >
                   {link.label}
-                </motion.a>
+                </motion.div>
               </Link>
             ))}
           </div>
@@ -91,9 +91,9 @@ export default function Navbar() {
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
-                  <motion.a
+                  <motion.div
                     onClick={() => setIsOpen(false)}
-                    className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+                    className={`block px-3 py-2 rounded-md text-base font-medium transition-colors cursor-pointer ${
                       isActive(link.href)
                         ? "text-brand-blue bg-brand-light-blue"
                         : "text-gray-600 hover:text-brand-blue hover:bg-gray-50"
@@ -101,7 +101,7 @@ export default function Navbar() {
                     whileTap={{ scale: 0.98 }}
                   >
                     {link.label}
-                  </motion.a>
+                  </motion.div>
                 </Link>
               ))}
             </div>
