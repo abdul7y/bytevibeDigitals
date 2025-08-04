@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteVibe Digitals - Scaleable Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#2563EB',
+                        'brand-light-blue': '#DBEAFE',
+                        'brand-dark-blue': '#1E40AF'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .animate-bounce-in {
+            animation: bounceIn 1s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" onclick="showPage('home')" class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center">
+                            <i class="fas fa-code text-white text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl text-slate-800">ByteVibe Digitals</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home')" class="text-slate-600 hover:text-brand-blue transition-colors">Home</a>
+                    <a href="#" onclick="showPage('services')" class="text-slate-600 hover:text-brand-blue transition-colors">Services</a>
+                    <a href="#" onclick="showPage('portfolio')" class="text-slate-600 hover:text-brand-blue transition-colors">Portfolio</a>
+                    <a href="#" onclick="showPage('about')" class="text-slate-600 hover:text-brand-blue transition-colors">About</a>
+                    <a href="#" onclick="showPage('contact')" class="bg-brand-blue text-white px-4 py-2 rounded-lg hover:bg-brand-dark-blue transition-colors">Contact</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-blue">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 text-slate-600 hover:text-brand-blue">Home</a>
+                <a href="#" onclick="showPage('services')" class="block px-3 py-2 text-slate-600 hover:text-brand-blue">Services</a>
+                <a href="#" onclick="showPage('portfolio')" class="block px-3 py-2 text-slate-600 hover:text-brand-blue">Portfolio</a>
+                <a href="#" onclick="showPage('about')" class="block px-3 py-2 text-slate-600 hover:text-brand-blue">About</a>
+                <a href="#" onclick="showPage('contact')" class="block px-3 py-2 text-slate-600 hover:text-brand-blue">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="pt-24 pb-20 bg-gradient-to-br from-brand-light-blue to-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div class="animate-fade-in">
+                        <span class="inline-block px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-full text-sm font-medium mb-6">
+                            Scaleable Solutions
+                        </span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 animate-slide-up">
+                        E-commerce Solutions for 
+                        <span class="text-brand-blue">Artisans, Small Retailers</span> 
+                        & Handmade Brands
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-8 max-w-3xl mx-auto animate-slide-up">
+                        We craft beautiful, high-converting online stores that attract more customers—without the tech headaches.
+                    </p>
+                    <div class="animate-bounce-in">
+                        <button onclick="showPage('contact')" class="bg-brand-blue text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-brand-dark-blue transition-colors hover-lift">
+                            Let's Build Something
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Your E-commerce Partner for Growth</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                        As a full-stack agency, we specialize in building the e-commerce platforms that drive your business.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl border border-gray-200 p-8 hover-lift">
+                        <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-shopping-cart text-brand-blue text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-4">E-commerce Development</h3>
+                        <p class="text-slate-600">We build beautiful, mobile-optimized stores on platforms like Shopify and WooCommerce.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl border border-gray-200 p-8 hover-lift">
+                        <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-search text-brand-blue text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-4">Organic Traffic & SEO</h3>
+                        <p class="text-slate-600">We build SEO-friendly storefronts and provide strategies to attract organic traffic.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl border border-gray-200 p-8 hover-lift">
+                        <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-brand-blue text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-4">Optimized Checkout & Conversions</h3>
+                        <p class="text-slate-600">We design fast, intuitive websites that guide visitors straight to checkout.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview -->
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Our Work: Success Stories</h2>
+                    <p class="text-xl text-slate-600">Real results from real clients</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift cursor-pointer" onclick="showPage('case-study-rufflebutts')">
+                        <!-- Children's clothing brand e-commerce website showing colorful baby/toddler clothes -->
+                        <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Children's clothing e-commerce website" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-2">RuffleButts - Children's Clothing</h3>
+                            <p class="text-slate-600 mb-4">32% increase in organic traffic, 25% reduction in cart abandonment</p>
+                            <span class="text-brand-blue font-medium">SEO • Checkout • Mobile Optimization</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift cursor-pointer" onclick="showPage('case-study-parts4cells')">
+                        <!-- Mobile phone parts and repair components in organized inventory -->
+                        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Mobile phone parts and components" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-2">Parts4Cells - Mobile Parts Distributor</h3>
+                            <p class="text-slate-600 mb-4">eBay Power Seller status, 30% repeat order rate</p>
+                            <span class="text-brand-blue font-medium">B2B E-commerce • Inventory Management</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift cursor-pointer" onclick="showPage('case-study-sunland')">
+                        <!-- Industrial manufacturing facility with automated machinery and equipment -->
+                        <img src="https://pixabay.com/get/g1e22b0b5e4af250f5611ee19c4e7b29cf5f917402b580111434869ead0b20a8ba1ff5279c8f37304fedc8acf82236816acfe5d5f314ec7c0dcf79819501b5176_1280.jpg" alt="Industrial manufacturing facility with automated equipment" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-2">SunLand Tech - Manufacturing Automation</h3>
+                            <p class="text-slate-600 mb-4">45% reduction in downtime, 38% increase in search visibility</p>
+                            <span class="text-brand-blue font-medium">Automation • Real-time Monitoring</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-lift cursor-pointer" onclick="showPage('case-study-agile-hr')">
+                        <!-- Modern HR office with digital interfaces and employee management systems -->
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Modern HR office with digital management systems" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-2">Agile HR - HR Management Platform</h3>
+                            <p class="text-slate-600 mb-4">50% reduction in processing time, improved employee satisfaction</p>
+                            <span class="text-brand-blue font-medium">SaaS Platform • Payroll Automation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="showPage('portfolio')" class="bg-brand-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-brand-dark-blue transition-colors">
+                        View All Case Studies
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">Our Services</h1>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                        Comprehensive solutions to build, grow, and scale your digital presence
+                    </p>
+                </div>
+
+                <!-- E-commerce Core Services -->
+                <div class="mb-20">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">E-commerce Core</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-xl border border-gray-200 p-8 hover-lift">
+                            <div class="w-16 h-16 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6">
+                                <i class="fas fa-store text-brand-blue text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-slate-900 mb-4">High-Converting E-commerce Stores</h3>
+                            <p class="text-slate-600 mb-6">Beautiful, mobile-optimized stores built on Shopify, WooCommerce, and custom platforms. Designed for maximum conversions and user experience.</p>
+                            The user wants a multi-page website for ByteVibe Digitals, a software agency. Let me analyze the requirements:
+
+1. Agency specializes in e-commerce solutions for artisans, small retailers & handmade brands
+2. Needs multiple pages: Home, Services, Portfolio, Case Studies, About, Contact
+3. Blue & white color scheme
+4. Modern, clean, agency-grade design
+5. Scroll-based animations using Framer Motion
+6. React + Vite, Tailwind CSS, React Router DOM
+7. Mobile-first responsive design
+
+Since this is an agency website for e-commerce solutions, I should use a reference-based approach, drawing inspiration from successful agency websites and e-commerce platforms. The design should convey professionalism, expertise, and trustworthiness.
+
+Key design decisions:
+- Use a modern agency aesthetic similar to successful digital agencies
+- Blue primary color (#2563eb) with white and gray accents
+- Clean typography with good hierarchy
+- Scroll-triggered animations
+- Professional portfolio showcase
+- Clear service differentiation between core e-commerce and extended services
+
+For the HTML mockup, I'll create a single-page mockup that demonstrates all the key pages and components, with proper responsive design and animations using Framer Motion concepts (even though this is HTML/CSS).Eq0LCkgIBhACGAIqQGMcnzbJkguDZzPtSY8tEBP8aeVZnhK6SJGW18PJefANWsZw/m89dgfaAXCs8gtJfXxXf5u0fYBbaA5/EUdkZ4kSDJChxagXt8ysawqpkxoMkgrVusQgC1QpFosDIjCTISj5+kOE4+MhNM7IE2cjF64pzUgujNMyUMNlcmU07bRFspAXgZiS+ArU0GfJiWsqkgrywqKLE59YpvOwhrF7YNeQuuzgk7xYGxMcdhRIjgr7Z7iFXpitEdmr349kSITKSiT9bEc8lixV6Px3/+jDqRmAaDbTyDawkiqrFs9bcZ9lJX0djaZRq2DS5XBLsot9Bc3RZCuWEmf0u3nzbpEBWRir8X11nuo/oR1ZRaa1FMqUu14xjo0udP2Sz5kh6uSql1ord7VrtGfrMbi8qNHMBjketnOGbz6LP+LVvZ0qaOGDTum9/3frEDaYqMQbwamFaCBrpO0iCGVwp3b0KG38Q99vrB0eqndLOfArYkSfBZCVz9gvpPH8MPAPeYemxHG6Uaw+/uQCsm0533BM2sGAZvHNgvIRdjIJNZ3J4aX710WHV5e9qadVpLQDz0NZjJY9c5DWuJ8psmjmQXRoGMdxPWUUYaFAP9CquGWRDusSMkNaGOdrNfz8hpukAPtqmztgTNB5JnN0VU4uvx+ckOtNQPQt4uzmDeg+OS8hUSDeBTDWyrfU2eIX5b9pwihK1WXGBRGjMRTb0sggQiU5U9SA1SDFupu/aS3Pj8XJMTvTNKyQukmXuX3CPEEQO+TdKActneuIjM4VVLfm2hOFeTOxO8AcBwSq+NGd3fZqvdvpegpSflO39jXKNjQ9FipQyE0LIKO40ZrbuHhMOE50cpJEvXAuXpnG0ZgqrvWTd9RCFD70j316om0ke+8DC6/Jc4HQXYDHyNPjUck/LrWBHkVilz9sJgp0je1Vh982fFfoi8oSSzFt41A6DYuva7Ysb4q9S00NY5aHA0iaer7G5c/tw3yDlp1wtosndxdQE4j7Nr5trzQpKjORepq+3n/x19g5hhrTzA6In/Bk76Y7e7bAzt92ksAD/GEf37p4dmBjzXJa6QRfhlAPA1HEcQi1GQgKBj1ZTWkiJAzIW3nOt2D5WEFekdQOie7koeTMU3sGggRbdwITl/cwefagdtEpT4G591FBS0AHSEbWliaM5+UBSic1T1+9ZKvmwVUzG7I3OoZ6TwzlLQ3GtHUarTnA02jcQ2li9uARD/IsDIGlYPNqcWsMI1gFE624ME5sExM4XMuFJih2Gv8JPR00HbyJW0PLYj4KURj3LEyXdgEbdU7BWr/ERlBMeQLXDU5eDwqwqlB7TnrJH3Mg66tolePPxQH2WV5u0+91qs0IdmTLo2nJNG/Nre9m6LUTpGJ7vX76VJFNc+1eW8KWHzTsz/KlY0iqGMnTdNSJ0mR15GeR7wAWrYNEo3zsHMcNoWeOJWL1NpsHdc9HpS/Cyt0Zu6mp0Ep8szTQuflyvQn8NW8yovAELDcGXc1Jq4annkY67hUORaJERImyYcfMEidCSdu5r1yx4+/Eqb23Y0MELRteZ+5CUnT84tPrF1coIOVnGPZF412+Shk2NxEPq9SVzs/bqIIlNrsJJM5VIPTJ1dqIMzpGazqroaGLjDaBFFd/zBQFJ3WL3bVppy6pAjJpPkUuxOpLGcToO0exhFptEV0UYnKJc1p0/bfBb1NVdn0bYj7+CtPK6rJFCV/zgHAWSdqnFG0ptEaj9Fm59TLQ1j/ALmmQSlYaItIzQvfWTIwImdHUemN8xVDC1PP+BM7iuUKtEIzUGTaucUegemoiTqeGSx59lqidi6fAJlYyiSGBi1GM56tpEAgTQarQAYRTKKnBILnH9Ws6WDV1CcV6HbWRIZsA40io7mtB1LtHgdsbqkK651igCeDJIymF1ziSkklJeh23fxcmthgB# style
+
+**Design Approach**: Reference-based approach drawing inspiration from leading digital agencies like Shopify Partners, Vercel, and modern e-commerce service providers. The design emphasizes trust, expertise, and results-driven solutions.
+
+**Color Palette**: 
+- Primary Blue: #2563eb (professional, trustworthy)
+- Light Blue: #dbeafe (accents, backgrounds)
+- White: #ffffff (clean, spacious)
+- Dark Gray: #1f2937 (text, headers)
+- Light Gray: #f9fafb (sections, cards)
+
+**Typography**: Inter font family for modern, readable text across all devices with clear hierarchy using font weights 400, 500, 600, and 700.
+
+**Layout System**: 12-column responsive grid with consistent 6-8rem section spacing, mobile-first approach with breakpoints at sm(640px), md(768px), lg(1024px), xl(1280px).
+
+**Components**: Hero sections with animated headlines, service cards with hover effects, portfolio grid with case study previews, testimonial sections, contact forms with focus animations, and mobile-responsive navigation.
+
+**Interaction Patterns**: Scroll-triggered fade-ins, smooth hover transitions, mobile-optimized touch interactions, and loading states for form submissions.
+
+# directory_structure
+```json
+[
+     {"path": "production_design_mockup.html", "status": "new"}
+]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteVibe Digitals - E-commerce Solutions for Artisans & Small Retailers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        'primary-light': '#dbeafe',
+                        'primary-dark': '#1e40af'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-primary">ByteVibe Digitals</h1>
+                        <p class="text-xs text-gray-500">Scaleable Solutions</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-900 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#services" class="text-gray-700 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                        <a href="#portfolio" class="text-gray-700 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Portfolio</a>
+                        <a href="#about" class="text-gray-700 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#contact" class="text-gray-700 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="mobile-menu-btn text-gray-700 hover:text-primary focus:outline-none focus:text-primary" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-lg md:hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-lg font-semibold text-primary">Menu</h2>
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <a href="#home" class="block text-gray-900 hover:text-primary transition-colors py-2 text-base font-medium" onclick="toggleMobileMenu()">Home</a>
+                    <a href="#services" class="block text-gray-700 hover:text-primary transition-colors py-2 text-base font-medium" onclick="toggleMobileMenu()">Services</a>
+                    <a href="#portfolio" class="block text-gray-700 hover:text-primary transition-colors py-2 text-base font-medium" onclick="toggleMobileMenu()">Portfolio</a>
+                    <a href="#about" class="block text-gray-700 hover:text-primary transition-colors py-2 text-base font-medium" onclick="toggleMobileMenu()">About</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-primary transition-colors py-2 text-base font-medium" onclick="toggleMobileMenu()">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="pt-16">
+        <!-- Hero Section -->
+        <div class="gradient-bg text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight animate-fade-in">
+                            E-commerce Solutions for <span class="text-blue-200">Artisans, Small Retailers & Handmade Brands</span>
+                        </h1>
+                        <p class="mt-6 text-xl text-blue-100 animate-fade-in" style="animation-delay: 0.2s;">
+                            We craft beautiful, high-converting online stores that attract more customers—without the tech headaches.
+                        </p>
+                        <div class="mt-8 animate-fade-in" style="animation-delay: 0.4s;">
+                            <a href="#contact" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-lg text-primary bg-white hover:bg-gray-50 transition-all transform hover:scale-105">
+                                Let's Build Something
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 mt-12 lg:mt-0">
+                        <!-- Modern e-commerce dashboard mockup displaying analytics and store management interface -->
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="E-commerce dashboard interface" class="rounded-xl shadow-2xl animate-scale-in" style="animation-delay: 0.6s;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <div class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center animate-on-scroll">
+                    <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Your E-commerce Partner for Growth</h2>
+                    <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                        As a full-stack agency, we specialize in building the e-commerce platforms that drive your business. We handle the entire process from store design to launch.
+                    </p>
+                </div>
+
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-store text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">E-commerce Development</h3>
+                        <p class="text-gray-600">We build beautiful, mobile-optimized stores on platforms like Shopify and WooCommerce.</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.2s;">
+                        <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-search text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Organic Traffic & SEO</h3>
+                        <p class="text-gray-600">We build SEO-friendly storefronts and provide strategies to attract organic traffic.</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.3s;">
+                        <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mb-6">
+                            <i class="fas fa-shopping-cart text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Optimized Checkout & Conversions</h3>
+                        <p class="text-gray-600">We design fast, intuitive websites that guide visitors straight to checkout, turning more clicks into customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Preview -->
+        <div class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center animate-on-scroll">
+                    <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Our Work: Success Stories</h2>
+                    <p class="mt-4 text-xl text-gray-600">See how we've helped businesses transform their digital presence</p>
+                </div>
+
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover animate-on-scroll">
+                        <!-- Children's clothing e-commerce website showing colorful product listings and mobile interface -->
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Children's clothing e-commerce store" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">RuffleButts Children's Clothing</h3>
+                            <p class="text-gray-600 mb-4">Organic traffic increased by 32%, cart abandonment dropped by 25%, and page speed improved by over 40%.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">SEO</span>
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Mobile Optimization</span>
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Checkout</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.1s;">
+                        <!-- Mobile phone parts and components displayed in organized inventory system -->
+                        <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Mobile parts distribution warehouse" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Parts4Cells Wholesale Distribution</h3>
+                            <p class="text-gray-600 mb-4">Achieved eBay Power Seller status, 30% repeat order rate, and improved organic visibility.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">B2B E-commerce</span>
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Inventory Management</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.2s;">
+                        <!-- Industrial manufacturing facility with automated machinery and conveyor systems -->
+                        <img src="https://pixabay.com/get/g23b76988c4d621b0777f0feda7ea97a45b3d156bb1fc4e510949b3cf582ab071deadcc58e270b48b20983863c911de541af56c058a37b200677f69a1644b79ee_1280.jpg" alt="Industrial automation manufacturing floor" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">SunLand Technology Automation</h3>
+                            <p class="text-gray-600 mb-4">Production downtime reduced by 45%, improved consistency, and 38% increase in search visibility.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Industrial Automation</span>
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Custom Systems</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover animate-on-scroll" style="animation-delay: 0.3s;">
+                        <!-- Professional HR team working with digital dashboards and employee management systems -->
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="HR team using digital management platform" class="w-full h-48 object-cover" />
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Agile HR Platform</h3>
+                            <p class="text-gray-600 mb-4">HR task processing time reduced by 50%, payroll errors dropped significantly, employee satisfaction improved.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">HR SaaS</span>
+                                <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12 animate-on-scroll">
+                    <a href="#portfolio" class="inline-flex items-center px-6 py-3 border border-primary text-primary hover:bg-primary hover:text-white transition-all rounded-lg font-medium">
+                        View All Case Studies
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Our Services</h2>
+                <p class="mt-4 text-xl text-gray-600">Comprehensive digital solutions for growing businesses</p>
+            </div>
+
+            <!-- E-commerce Core Services -->
+            <div class="mt-20 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-900 mb-12 text-center">The E-commerce Core</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-shopping-bag text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">High-Converting E-commerce Stores</h4>
+                        <p class="text-gray-600 mb-6">Beautiful, mobile-optimized stores built on Shopify, WooCommerce, and custom platforms. We focus on user experience that drives conversions.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Mobile-first design</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Fast loading speeds</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Payment gateway integration</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Inventory management</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Free Organic Traffic & SEO</h4>
+                        <p class="text-gray-600 mb-6">SEO-optimized architecture and content strategy that brings qualified traffic to your store without paid advertising.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Technical SEO audit</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Keyword research & targeting</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Content optimization</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Local SEO setup</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-credit-card text-white text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Optimized Checkout & Conversions</h4>
+                        <p class="text-gray-600 mb-6">Streamlined checkout processes and conversion optimization that turn more visitors into paying customers.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> A/B tested checkout flows</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Abandoned cart recovery</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Trust signals & security</li>
+                            <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Analytics & optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extended Services -->
+            <div class="mt-32 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Beyond the Storefront: Our Full Stack of Solutions</h3>
+                <p class="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
+                    Your business needs more than just a website. As you grow, you'll need custom tools, scalable infrastructure, and more. Our full-stack expertise is ready when you are.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Custom Mobile & Web Apps</h4>
+                        <p class="text-gray-600 mb-6">We design and build bespoke applications to extend your brand's reach, whether it's a customer-facing app or an internal tool for your team.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> React Native mobile apps</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Progressive web apps (PWA)</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Custom web applications</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> API development & integration</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                        <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-cloud text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">ERP Systems & Cloud Deployments</h4>
+                        <p class="text-gray-600 mb-6">Need a custom inventory system or a scalable database? We develop ERP solutions and handle secure cloud deployments on AWS, Azure, and Google Cloud.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Custom ERP development</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Cloud infrastructure setup</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Database design & optimization</li>
+                            <li class="flex items-center"><i class="fas fa-check text-gray-400 mr-2"></i> Security & compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Portfolio</h2>
+                <p class="mt-4 text-xl text-gray-600">Detailed case studies showcasing our expertise</p>
+            </div>
+
+            <div class="mt-20 space-y-16">
+                <!-- RuffleButts Case Study -->
+                <div class="bg-gray-50 rounded-2xl p-8 lg:p-12 animate-on-scroll card-hover">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">RuffleButts Children's Clothing</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Problem:</h4>
+                                    <p>A children's clothing brand faced slow mobile load times, a clunky checkout process, and plateauing organic traffic.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Solution:</h4>
+                                    <p>We rebuilt their e-commerce presence with a mobile-first, high-performance frontend and a streamlined checkout. We also implemented a comprehensive SEO strategy.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Results:</h4>
+                                    <p>Organic traffic increased by 32%, cart abandonment dropped by 25%, and page speed improved by over 40%.</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">SEO</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Mobile Optimization</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Checkout Optimization</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 lg:mt-0">
+                            <!-- Before and after comparison of children's clothing e-commerce website showing improved mobile design -->
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="E-commerce website redesign before and after" class="rounded-xl shadow-lg w-full" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parts4Cells Case Study -->
+                <div class="bg-gray-50 rounded-2xl p-8 lg:p-12 animate-on-scroll card-hover">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                        <div class="lg:order-2">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Parts4Cells Wholesale Distribution</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Problem:</h4>
+                                    <p>The mobile repair industry needed a reliable, high-volume distributor for quality parts with fast fulfillment and transparent grading.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Solution:</h4>
+                                    <p>We built a robust e-commerce platform with scalable inventory management, user-friendly product filtering, and a focus on SEO to attract B2B customers.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Results:</h4>
+                                    <p>Achieved eBay Power Seller status, a 30% repeat order rate, and improved organic visibility.</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">B2B E-commerce</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Inventory Management</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">24/7 Support</span>
+                            </div>
+                        </div>
+                        <div class="lg:order-1 mt-8 lg:mt-0">
+                            <!-- Organized warehouse showing mobile phone parts and components with digital inventory tracking -->
+                            <img src="https://pixabay.com/get/g6b6a9dc7e7adc75386fc597e0d3449b55ce59eb20f0562a9a8d36c417f012d0b21909cce06f5e8bc100fa4a0bbb6d0e7fff1a2c343633c777c66b0bb8275bc84_1280.jpg" alt="Mobile parts warehouse with digital inventory system" class="rounded-xl shadow-lg w-full" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SunLand Technology Case Study -->
+                <div class="bg-gray-50 rounded-2xl p-8 lg:p-12 animate-on-scroll card-hover">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">SunLand Technology Automation</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Problem:</h4>
+                                    <p>A manufacturing firm struggled with high production costs, frequent equipment downtime, and inconsistent product quality, limiting their scalability.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Solution:</h4>
+                                    <p>We partnered with SunLand Technology to design and implement a custom automation system, reducing errors and speeding up production. We also enhanced their digital presence with SEO-driven content.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Results:</h4>
+                                    <p>Production downtime was reduced by 45%, product consistency improved, and search visibility increased by 38%, driving new B2B inquiries.</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Industrial Automation</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Custom Systems</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Real-time Monitoring</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 lg:mt-0">
+                            <!-- Modern manufacturing facility with automated robotic systems and digital monitoring displays -->
+                            <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Automated manufacturing facility with robotic systems" class="rounded-xl shadow-lg w-full" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agile HR Case Study -->
+                <div class="bg-gray-50 rounded-2xl p-8 lg:p-12 animate-on-scroll card-hover">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                        <div class="lg:order-2">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Agile HR Platform</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Problem:</h4>
+                                    <p>A growing organization was stuck with outdated HR systems, relying on manual processes for tasks like attendance, records, and payroll, leading to errors and inefficiency.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Solution:</h4>
+                                    <p>We implemented a custom-built HR solution that provided a centralized employee database, automated payroll, and a user-friendly interface. We also improved their internal knowledge base with SEO-friendly documentation.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">The Results:</h4>
+                                    <p>HR task processing time was reduced by over 50%, payroll errors dropped significantly, and employee satisfaction improved.</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">HR SaaS</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Payroll Automation</span>
+                                <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">Employee Management</span>
+                            </div>
+                        </div>
+                        <div class="lg:order-1 mt-8 lg:mt-0">
+                            <!-- HR professionals using modern digital dashboard with employee data and analytics -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="HR team using digital management platform and analytics dashboard" class="rounded-xl shadow-lg w-full" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">About ByteVibe Digitals</h2>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    We're a full-stack digital agency specializing in e-commerce solutions for artisans, small retailers, and handmade brands. Our mission is to make high-quality digital transformation accessible to growing businesses.
+                </p>
+            </div>
+
+            <div class="mt-20 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="animate-on-scroll">
+                    <!-- Professional software development team collaborating in modern office environment -->
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Software development team collaborating in modern office" class="rounded-xl shadow-lg" />
+                </div>
+                <div class="mt-12 lg:mt-0 animate-on-scroll">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Story</h3>
+                    <div class="space-y-6 text-gray-600">
+                        <p>
+                            Founded with a vision to democratize digital commerce, ByteVibe Digitals emerged from the understanding that small businesses and artisans deserve the same quality of digital tools as large corporations.
+                        </p>
+                        <p>
+                            Our team combines technical expertise with a deep understanding of e-commerce challenges. We've helped dozens of businesses transform their digital presence, from local artisans to international retailers.
+                        </p>
+                        <p>
+                            What sets us apart is our commitment to scaleable solutions - we build not just for today, but for your future growth. Every project is approached with the understanding that your business will evolve, and your digital infrastructure should grow with you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Timeline -->
+            <div class="mt-32 animate-on-scroll">
+                <h3 class="text-2xl font-bold text-gray-900 text-center mb-16">Our Values</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-heart text-white text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Client-Centric</h4>
+                        <p class="text-gray-600">Every decision we make is guided by what's best for our clients' success and growth.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Innovation</h4>
+                        <p class="text-gray-600">We stay ahead of technology trends to provide cutting-edge solutions that drive results.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-handshake text-white text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4">Partnership</h4>
+                        <p class="text-gray-600">We view ourselves as partners in your success, providing ongoing support and guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Ready to Build Your Digital Future?</h2>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    Let's discuss how ByteVibe Digitals can help you build a platform that works for your business. We offer a free, no-obligation consultation.
+                </p>
+            </div>
+
+            <div class="mt-20 lg:grid lg:grid-cols-2 lg:gap-16">
+                <!-- Contact Form -->
+                <div class="animate-on-scroll">
+                    <form class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-primary-dark transition-all transform hover:scale-105">
+                            Send Message
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="mt-12 lg:mt-0 animate-on-scroll">
+                    <div class="bg-gray-50 rounded-xl p-8">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fab fa-linkedin text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">LinkedIn</p>
+                                    <a href="https://www.linkedin.com/in/imabd456/" class="text-primary hover:text-primary-dark transition-colors">@imabd456</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fab fa-whatsapp text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">WhatsApp</p>
+                                    <a href="tel:+923161319919" class="text-primary hover:text-primary-dark transition-colors">+92 316 131 9919</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-primary-light rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Response Time</p>
+                                    <p class="text-gray-900">Within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-white rounded-lg border border-gray-200">
+                            <h4 class="font-semibold text-gray-900 mb-2">Free Consultation</h4>
+                            <p class="text-gray-600 text-sm">Book a 30-minute call to discuss your project requirements and get expert advice on your digital strategy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-xl font-bold mb-4">ByteVibe Digitals</h3>
+                    <p class="text-gray-300 mb-4">Scaleable Solutions for E-commerce Success</p>
+                    <p class="text-gray-400 text-sm">Crafting beautiful, high-converting online stores that attract more customers—without the tech headaches.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#services" class="hover:text-white transition-colors">E-commerce Development</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">SEO & Organic Traffic</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Checkout Optimization</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Custom Applications</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 ByteVibe Digitals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            mobileMenu.classList.toggle('open');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation observer
+        (function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+        })();
+
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // TODO: Implement actual form submission with EmailJS or backend API
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            
+            // Show success message (replace with actual implementation)
+            alert(`Thank you ${name}! We'll get back to you within 24 hours.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Add active navigation state based on scroll position
+        (function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            function updateActiveNav() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-primary');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('text-primary');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+        })();
+    </script>
+</body>
+</html>
