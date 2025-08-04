@@ -35,11 +35,9 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <img 
-                src="/attached_assets/ChatGPT Image Aug 4, 2025, 09_59_23 PM_1754326777378.png" 
-                alt="ByteVibe Digitals Logo" 
-                className="w-8 h-8 object-contain"
-              />
+              <div className="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">BV</span>
+              </div>
               <div>
                 <span className="font-bold text-xl text-gray-900">ByteVibe Digitals</span>
                 <div className="text-xs text-gray-500">Scaleable Solutions</div>

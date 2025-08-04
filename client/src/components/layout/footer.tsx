@@ -1,12 +1,13 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Code } from "lucide-react";
+import { Code, Facebook, Linkedin } from "lucide-react";
+import { SiUpwork, SiQuora, SiReddit, SiPinterest } from "react-icons/si";
 
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <motion.div 
               className="flex items-center space-x-2 mb-4"
@@ -14,11 +15,9 @@ export default function Footer() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <img 
-                src="/attached_assets/ChatGPT Image Aug 4, 2025, 09_59_23 PM_1754326777378.png" 
-                alt="ByteVibe Digitals Logo" 
-                className="w-8 h-8 object-contain"
-              />
+              <div className="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">BV</span>
+              </div>
               <div>
                 <span className="font-bold text-xl">ByteVibe Digitals</span>
                 <div className="text-xs text-gray-400">Scaleable Solutions</div>
@@ -77,6 +76,36 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-4">Follow Us</h4>
+            <div className="space-y-3 text-gray-300">
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <Facebook className="w-4 h-4" />
+                <span className="text-sm">Facebook</span>
+              </a>
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <Linkedin className="w-4 h-4" />
+                <span className="text-sm">LinkedIn</span>
+              </a>
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <SiPinterest className="w-4 h-4" />
+                <span className="text-sm">Pinterest</span>
+              </a>
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <SiQuora className="w-4 h-4" />
+                <span className="text-sm">Quora</span>
+              </a>
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <SiReddit className="w-4 h-4" />
+                <span className="text-sm">Reddit</span>
+              </a>
+              <a href="#" className="flex items-center space-x-2 hover:text-white transition-colors">
+                <SiUpwork className="w-4 h-4" />
+                <span className="text-sm">Upwork</span>
+              </a>
+            </div>
           </div>
         </div>
         
