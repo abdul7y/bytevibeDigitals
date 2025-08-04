@@ -14,9 +14,11 @@ export default function Footer() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center">
-                <Code className="w-4 h-4 text-white" />
-              </div>
+              <img 
+                src="/attached_assets/ChatGPT Image Aug 4, 2025, 09_59_23 PM_1754326777378.png" 
+                alt="ByteVibe Digitals Logo" 
+                className="w-8 h-8 object-contain"
+              />
               <div>
                 <span className="font-bold text-xl">ByteVibe Digitals</span>
                 <div className="text-xs text-gray-400">Scaleable Solutions</div>
@@ -35,22 +37,22 @@ export default function Footer() {
             <ul className="space-y-2 text-gray-300">
               <li>
                 <Link href="/services">
-                  <a className="hover:text-white transition-colors">E-commerce Development</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">E-commerce Development</span>
                 </Link>
               </li>
               <li>
                 <Link href="/services">
-                  <a className="hover:text-white transition-colors">SEO & Organic Traffic</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">SEO & Organic Traffic</span>
                 </Link>
               </li>
               <li>
                 <Link href="/services">
-                  <a className="hover:text-white transition-colors">Checkout Optimization</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">Checkout Optimization</span>
                 </Link>
               </li>
               <li>
                 <Link href="/services">
-                  <a className="hover:text-white transition-colors">Custom Applications</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">Custom Applications</span>
                 </Link>
               </li>
             </ul>
@@ -61,17 +63,17 @@ export default function Footer() {
             <ul className="space-y-2 text-gray-300">
               <li>
                 <Link href="/about">
-                  <a className="hover:text-white transition-colors">About</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">About</span>
                 </Link>
               </li>
               <li>
                 <Link href="/portfolio">
-                  <a className="hover:text-white transition-colors">Portfolio</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">Portfolio</span>
                 </Link>
               </li>
               <li>
                 <Link href="/contact">
-                  <a className="hover:text-white transition-colors">Contact</a>
+                  <span className="hover:text-white transition-colors cursor-pointer">Contact</span>
                 </Link>
               </li>
             </ul>

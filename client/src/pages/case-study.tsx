@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import AnimatedSection from "@/components/ui/animated-section";
+import { DeviceMockups } from "@/components/ui/device-mockups";
 import { CASE_STUDIES } from "@/lib/constants";
 
 export default function CaseStudy() {
@@ -66,15 +67,11 @@ export default function CaseStudy() {
         </div>
       </section>
 
-      {/* Hero Image */}
-      <section className="py-12">
+      {/* Device Mockups */}
+      <section className="py-12 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection animation="scaleIn">
-            <img
-              src={caseStudy.image}
-              alt={caseStudy.title}
-              className="w-full h-96 object-cover rounded-xl shadow-lg"
-            />
+            <DeviceMockups image={caseStudy.image} title={caseStudy.title} />
           </AnimatedSection>
         </div>
       </section>

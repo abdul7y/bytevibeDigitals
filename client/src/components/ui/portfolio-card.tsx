@@ -30,12 +30,26 @@ export default function PortfolioCard({
     >
       <Link href={`/portfolio/${slug}`}>
         <Card className="h-full hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden border-gray-200">
-          <div className="aspect-video overflow-hidden">
-            <img
-              src={image}
-              alt={title}
-              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-            />
+          <div className="aspect-video overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 p-4 flex items-center justify-center">
+            {/* Mini laptop mockup */}
+            <div className="relative w-32 h-20">
+              <div className="bg-gray-800 rounded-t-lg p-1 h-16">
+                <div className="flex items-center space-x-1 mb-1">
+                  <div className="w-1 h-1 rounded-full bg-red-500"></div>
+                  <div className="w-1 h-1 rounded-full bg-yellow-500"></div>
+                  <div className="w-1 h-1 rounded-full bg-green-500"></div>
+                </div>
+                <div className="bg-white rounded overflow-hidden h-10">
+                  <img
+                    src={image}
+                    alt={title}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+              </div>
+              <div className="bg-gray-700 h-2 rounded-b-lg"></div>
+              <div className="bg-gray-600 h-1 rounded-b w-12 mx-auto mt-0.5"></div>
+            </div>
           </div>
           <CardContent className="p-6">
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
